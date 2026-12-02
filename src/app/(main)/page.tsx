@@ -1,34 +1,25 @@
-import Link from "next/link";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { Suspense } from "react";
 
-import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/config/site";
+import { CategoriesSection } from "@/components/home/categories-section";
+import { FeaturedEquipment, FeaturedEquipmentSkeleton } from "@/components/home/featured-equipment";
+import { HeroSection } from "@/components/home/hero-section";
+import { HowItWorks } from "@/components/home/how-it-works";
+import { ReviewsSection } from "@/components/home/reviews-section";
+import { TrustedOwners } from "@/components/home/trusted-owners";
+import { WhyChooseUs } from "@/components/home/why-choose-us";
 
 export default function HomePage() {
   return (
-    <section className="relative overflow-hidden">
-      <div className="bg-blueprint absolute inset-0 -z-10" aria-hidden />
-      <div className="container-page section-y flex flex-col items-center gap-6 text-center md:py-32">
-        <span className="eyebrow inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1.5">
-          <ShieldCheck className="size-3.5" aria-hidden />
-          Verified owners · Secure payments
-        </span>
-        <h1 className="heading-display max-w-4xl">
-          Rent the right equipment, <span className="text-primary">right when you need it</span>
-        </h1>
-        <p className="text-lead max-w-2xl">{siteConfig.description}</p>
-        <div className="flex w-full flex-col gap-3 xs:w-auto xs:flex-row">
-          <Button size="xl" variant="signal" asChild>
-            <Link href="/equipment">
-              Browse Equipment
-              <ArrowRight />
-            </Link>
-          </Button>
-          <Button size="xl" variant="outline" asChild>
-            <Link href="/register">List Your Equipment</Link>
-          </Button>
-        </div>
-      </div>
-    </section>
+    <>
+      <HeroSection />
+      <Suspense fallback={<FeaturedEquipmentSkeleton />}>
+        <FeaturedEquipment />
+      </Suspense>
+      <CategoriesSection />
+      <HowItWorks />
+      <WhyChooseUs />
+      <TrustedOwners />
+      <ReviewsSection />
+    </>
   );
 }
