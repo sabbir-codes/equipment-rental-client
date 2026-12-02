@@ -15,3 +15,15 @@ export interface EquipmentSummary {
   location: string;
   availableQuantity: number;
 }
+
+export interface PaginationMeta {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
+export interface EquipmentListResponse {
+  items: EquipmentSummary[];
+  meta: PaginationMeta;
+}
