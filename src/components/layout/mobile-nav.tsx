@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { Menu } from "lucide-react";
 
 import { NavLink } from "@/components/layout/nav-link";
 import { SiteLogo } from "@/components/layout/site-logo";
+import { UserNav } from "@/components/layout/user-nav";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -44,17 +44,8 @@ export function MobileNav() {
             </NavLink>
           ))}
         </nav>
-        <div className="mt-auto flex flex-col gap-2 border-t p-4">
-          <Button variant="outline" asChild>
-            <Link href="/login" onClick={close}>
-              Login
-            </Link>
-          </Button>
-          <Button asChild>
-            <Link href="/register" onClick={close}>
-              Register
-            </Link>
-          </Button>
+        <div className="mt-auto border-t p-4">
+          <UserNav layout="stack" onNavigate={close} />
         </div>
       </SheetContent>
     </Sheet>
