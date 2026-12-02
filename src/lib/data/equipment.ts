@@ -1,8 +1,18 @@
 import { cacheLife } from "next/cache";
 
 import { apiFetch } from "@/lib/api";
+import { toQueryString, type EquipmentQuery } from "@/lib/equipment-query";
 import { mockFeaturedEquipment } from "@/mocks/equipment";
-import type { EquipmentSummary } from "@/types/equipment";
+import type { EquipmentListResponse, EquipmentSummary } from "@/types/equipment";
+
+export const EQUIPMENT_PAGE_SIZE = 9;
+
+/** All Equipment page: search, filters, sort and pagination all run on the server. */
+export async function getEquipmentList(query: EquipmentQuery): Promise<EquipmentListResponse> {
+  const params = new URLSearchParams(toQueryString(query));
+  params.set("limit", String(EQUIPMENT_PAGE_SIZE));
+  return apiFetch<EquipmentListResponse>(`/api/equipment?${params}`, { cache: "no-store" });
+}
 
 /**
  * Up to 6 approved items for the homepage.
