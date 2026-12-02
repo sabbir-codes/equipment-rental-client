@@ -2,10 +2,13 @@ import Link from "next/link";
 import { ArrowRight, PackageSearch } from "lucide-react";
 
 import { EquipmentCard } from "@/components/equipment/equipment-card";
+import {
+  EquipmentGridSkeleton,
+  equipmentGridClass as gridClass,
+} from "@/components/equipment/equipment-grid-skeleton";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { getFeaturedEquipment } from "@/lib/data/equipment";
 
 function FeaturedHeader() {
@@ -25,8 +28,6 @@ function FeaturedHeader() {
     </div>
   );
 }
-
-const gridClass = "grid gap-6 sm:grid-cols-2 lg:grid-cols-3";
 
 export async function FeaturedEquipment() {
   const items = await getFeaturedEquipment();
@@ -61,18 +62,7 @@ export function FeaturedEquipmentSkeleton() {
     <section className="section-y" aria-busy="true" aria-label="Loading featured equipment">
       <div className="container-page space-y-10">
         <FeaturedHeader />
-        <div className={gridClass}>
-          {Array.from({ length: 6 }, (_, i) => (
-            <div key={i} className="overflow-hidden rounded-xl border bg-card">
-              <Skeleton className="aspect-[4/3] rounded-none" />
-              <div className="space-y-3 p-5">
-                <Skeleton className="h-5 w-3/4" />
-                <Skeleton className="h-4 w-1/2" />
-                <Skeleton className="h-9 w-full" />
-              </div>
-            </div>
-          ))}
-        </div>
+        <EquipmentGridSkeleton count={6} />
       </div>
     </section>
   );
