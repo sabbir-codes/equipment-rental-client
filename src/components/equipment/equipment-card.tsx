@@ -5,6 +5,7 @@ import { ArrowUpRight, MapPin } from "lucide-react";
 import { PriceTag } from "@/components/shared/price-tag";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
+import { getCategoryName } from "@/config/categories";
 import type { EquipmentSummary } from "@/types/equipment";
 
 /** Equal-height card used on Home and All Equipment grids. */
@@ -23,7 +24,7 @@ export function EquipmentCard({ equipment }: { equipment: EquipmentSummary }) {
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
         <span className="absolute top-3 left-3 rounded-md bg-background/90 px-2 py-1 font-mono text-[0.7rem] tracking-wider uppercase backdrop-blur">
-          {category}
+          {getCategoryName(category)}
         </span>
       </div>
 

@@ -32,3 +32,8 @@ export const categories = [
 ] as const;
 
 export type CategorySlug = (typeof categories)[number]["slug"];
+
+/** Display name for a stored category slug (falls back to the raw value). */
+export function getCategoryName(slug: string): string {
+  return categories.find((c) => c.slug === slug)?.name ?? slug;
+}
