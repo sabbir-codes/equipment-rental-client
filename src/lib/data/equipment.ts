@@ -3,9 +3,14 @@ import { cacheLife } from "next/cache";
 import { apiFetch } from "@/lib/api";
 import { toQueryString, type EquipmentQuery } from "@/lib/equipment-query";
 import { mockFeaturedEquipment } from "@/mocks/equipment";
-import type { EquipmentListResponse, EquipmentSummary } from "@/types/equipment";
+import type { EquipmentDetails, EquipmentListResponse, EquipmentSummary } from "@/types/equipment";
 
 export const EQUIPMENT_PAGE_SIZE = 9;
+
+/** Private: requires a Better Auth JWT. Throws ApiError (401/404/...) on failure. */
+export function getEquipmentDetails(id: string, token: string): Promise<EquipmentDetails> {
+  return apiFetch<EquipmentDetails>(`/api/equipment/${encodeURIComponent(id)}`, { token, cache: "no-store" });
+}
 
 /** All Equipment page: search, filters, sort and pagination all run on the server. */
 export async function getEquipmentList(query: EquipmentQuery): Promise<EquipmentListResponse> {
