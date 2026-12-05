@@ -39,6 +39,8 @@ export function BookingDialog(props: BookingDialogProps) {
   const { equipmentId, equipmentName, rentalPrice, rentalType, availableQuantity } = props;
   const [open, setOpen] = useState(false);
   const [quote, setQuote] = useState<BookingQuote | null>(null);
+  const [quotedValues, setQuotedValues] = useState<BookingFormValues | null>(null);
+  const [redirecting, setRedirecting] = useState(false);
 
   const schema = useMemo(() => createBookingSchema(availableQuantity), [availableQuantity]);
   const {
@@ -72,9 +74,34 @@ export function BookingDialog(props: BookingDialogProps) {
         }),
       });
       setQuote(result);
+      setQuotedValues(values);
       toast.success("Equipment is available for your dates");
     } catch (error) {
       toast.error((error as Error).message || "Couldn't check availability");
+    }
+  }
+
+  /** Creates the pending booking + Stripe session on the server, then leaves for Stripe Checkout. */
+  async function startPayment() {
+    if (!quotedValues) return;
+    setRedirecting(true);
+    try {
+      const { url } = await authedFetch<{ url: string; bookingId: string; sessionId: string }>("/api/payments/checkout", {
+        method: "POST",
+        body: JSON.stringify({
+          equipmentId,
+          startDate: quotedValues.startDate,
+          endDate: quotedValues.endDate,
+          quantity: quotedValues.quantity,
+          contactNumber: quotedValues.contactNumber,
+          deliveryAddress: quotedValues.deliveryAddress,
+          notes: quotedValues.notes || undefined,
+        }),
+      });
+      window.location.assign(url);
+    } catch (error) {
+      setRedirecting(false);
+      toast.error((error as Error).message || "Couldn't start the payment");
     }
   }
 
@@ -104,7 +131,7 @@ export function BookingDialog(props: BookingDialogProps) {
         </DialogHeader>
 
         {quote ? (
-          <QuoteSummary quote={quote} onEdit={() => setQuote(null)} />
+          <QuoteSummary quote={quote} onEdit={() => setQuote(null)} onPay={startPayment} redirecting={redirecting} />
         ) : (
           <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
             <FieldGroup className="gap-5">
@@ -207,7 +234,17 @@ export function BookingDialog(props: BookingDialogProps) {
   );
 }
 
-function QuoteSummary({ quote, onEdit }: { quote: BookingQuote; onEdit: () => void }) {
+function QuoteSummary({
+  quote,
+  onEdit,
+  onPay,
+  redirecting,
+}: {
+  quote: BookingQuote;
+  onEdit: () => void;
+  onPay: () => void;
+  redirecting: boolean;
+}) {
   const unit = unitLabel[quote.rentalType];
   const rows: [string, string][] = [
     ["Dates", `${quote.startDate} → ${quote.endDate}`],
@@ -236,14 +273,15 @@ function QuoteSummary({ quote, onEdit }: { quote: BookingQuote; onEdit: () => vo
       </dl>
       <p className="flex items-start gap-2 text-xs text-muted-foreground">
         <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" />
-        Secure Stripe checkout is the next step and will be enabled soon. You haven&apos;t been charged.
+        You&apos;ll pay securely on Stripe. Your units are held for 30 minutes while you complete payment.
       </p>
       <DialogFooter className="gap-2">
-        <Button variant="outline" onClick={onEdit}>
+        <Button variant="outline" onClick={onEdit} disabled={redirecting}>
           Edit details
         </Button>
-        <Button variant="signal" disabled>
-          Continue to payment
+        <Button variant="signal" onClick={onPay} disabled={redirecting}>
+          {redirecting && <Loader2 className="animate-spin" />}
+          {redirecting ? "Redirecting to Stripe…" : "Continue to payment"}
         </Button>
       </DialogFooter>
     </div>
