@@ -6,6 +6,8 @@ const categorySlugs = categories.map((c) => c.slug) as [string, ...string[]];
 
 export const conditionOptions = ["New", "Like new", "Good", "Fair"] as const;
 
+const IMGBB = /^https:\/\/i\.ibb\.co\//;
+
 /** Mirrors the API validator (server re-validates everything). */
 export const equipmentSchema = z.object({
   name: z.string().trim().min(3, "At least 3 characters").max(100, "At most 100 characters"),
@@ -30,8 +32,23 @@ export const equipmentSchema = z.object({
     .string()
     .trim()
     .min(1, "Upload an image")
-    .refine((v) => /^https:\/\/i\.ibb\.co\//.test(v), "Image must be uploaded to imgbb (https://i.ibb.co/...)"),
+    .refine((v) => IMGBB.test(v), "Image must be uploaded to imgbb (https://i.ibb.co/...)"),
   terms: z.string().trim().min(10, "At least 10 characters").max(2000, "At most 2000 characters"),
 });
 
 export type EquipmentFormValues = z.infer<typeof equipmentSchema>;
+
+/**
+ * Edit mode: an unchanged existing image is accepted even if it predates imgbb uploads
+ * (it is not sent to the API unless it changes, and the API validates whatever is sent).
+ */
+export function equipmentSchemaFor(existingImage?: string) {
+  if (!existingImage) return equipmentSchema;
+  return equipmentSchema.extend({
+    image: z
+      .string()
+      .trim()
+      .min(1, "Upload an image")
+      .refine((v) => v === existingImage || IMGBB.test(v), "Image must be uploaded to imgbb (https://i.ibb.co/...)"),
+  });
+}

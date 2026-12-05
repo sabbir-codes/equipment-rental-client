@@ -16,7 +16,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { categories } from "@/config/categories";
 import { authedFetch } from "@/lib/api-client";
 import { rentalTypeOptions } from "@/lib/equipment-query";
-import { conditionOptions, equipmentSchema, type EquipmentFormValues } from "@/lib/validation/equipment";
+import { conditionOptions, equipmentSchemaFor, type EquipmentFormValues } from "@/lib/validation/equipment";
 import type { EquipmentStatus } from "@/types/equipment";
 
 const blank: Partial<EquipmentFormValues> = {
@@ -27,9 +27,11 @@ interface EquipmentFormProps {
   owner: { name: string; email: string };
   /** Present when editing an existing listing. */
   existing?: { id: string; values: EquipmentFormValues; status: EquipmentStatus; rejectionReason?: string | null };
+  /** Where to go after saving or cancelling (admins return to All Equipment). */
+  returnTo?: string;
 }
 
-export function EquipmentForm({ owner, existing }: EquipmentFormProps) {
+export function EquipmentForm({ owner, existing, returnTo = "/dashboard/my-equipment" }: EquipmentFormProps) {
   const router = useRouter();
   const editing = Boolean(existing);
   const {
@@ -38,7 +40,7 @@ export function EquipmentForm({ owner, existing }: EquipmentFormProps) {
     handleSubmit,
     formState: { errors, isSubmitting, dirtyFields },
   } = useForm<EquipmentFormValues>({
-    resolver: zodResolver(equipmentSchema),
+    resolver: zodResolver(equipmentSchemaFor(existing?.values.image)),
     defaultValues: existing?.values ?? (blank as EquipmentFormValues),
   });
 
@@ -59,7 +61,7 @@ export function EquipmentForm({ owner, existing }: EquipmentFormProps) {
         await authedFetch("/api/equipment", { method: "POST", body: JSON.stringify(values) });
         toast.success("Equipment submitted — an admin will review it shortly");
       }
-      router.push("/dashboard/my-equipment");
+      router.push(returnTo);
       router.refresh();
     } catch (error) {
       toast.error((error as Error).message || "Couldn't save equipment");
@@ -228,7 +230,7 @@ export function EquipmentForm({ owner, existing }: EquipmentFormProps) {
       </div>
 
       <div className="flex flex-col-reverse gap-2 border-t pt-6 sm:flex-row sm:justify-end">
-        <Button type="button" variant="ghost" onClick={() => router.push("/dashboard/my-equipment")} disabled={isSubmitting}>
+        <Button type="button" variant="ghost" onClick={() => router.push(returnTo)} disabled={isSubmitting}>
           Cancel
         </Button>
         <Button type="submit" size="lg" disabled={isSubmitting}>

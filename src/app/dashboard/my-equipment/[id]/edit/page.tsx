@@ -26,7 +26,7 @@ export default function EditEquipmentPage({ params }: PageProps<"/dashboard/my-e
 async function Edit({ params }: Pick<PageProps<"/dashboard/my-equipment/[id]/edit">, "params">) {
   const { id } = await params;
   const { session, token, role } = await requireAuth(`/dashboard/my-equipment/${id}/edit`);
-  if (role !== "owner") return <RoleNotice role={role} needed="owner" />;
+  if (role !== "owner" && role !== "admin") return <RoleNotice role={role} needed="owner or admin" />;
 
   const result = await getEquipmentDetails(id, token).then(
     (equipment) => ({ equipment }),
@@ -38,8 +38,9 @@ async function Edit({ params }: Pick<PageProps<"/dashboard/my-equipment/[id]/edi
   }
 
   const e = result.equipment;
-  // Only the owner may edit — the API enforces this too (403 on PATCH).
-  if (e.owner.id !== session.user.id) notFound();
+  // Owners may edit only their own listings; admins may edit any. The API enforces this too (403 on PATCH).
+  const isAdmin = role === "admin";
+  if (!isAdmin && e.owner.id !== session.user.id) notFound();
 
   const values: EquipmentFormValues = {
     name: e.name, description: e.description, category: e.category, location: e.location,
@@ -50,7 +51,8 @@ async function Edit({ params }: Pick<PageProps<"/dashboard/my-equipment/[id]/edi
   return (
     <div className="rounded-xl border bg-card p-4 shadow-card sm:p-6">
       <EquipmentForm
-        owner={{ name: session.user.name, email: session.user.email }}
+        owner={isAdmin ? { name: e.owner.name, email: e.owner.email } : { name: session.user.name, email: session.user.email }}
+        returnTo={isAdmin ? "/dashboard/admin/equipment" : "/dashboard/my-equipment"}
         existing={{ id, values, status: e.status, rejectionReason: (e as { rejectionReason?: string | null }).rejectionReason }}
       />
     </div>
