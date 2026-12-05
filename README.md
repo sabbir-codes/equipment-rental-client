@@ -50,7 +50,7 @@ This repository is the **Next.js frontend**. The REST API lives in [equipment-re
 
 ## Tech stack
 
-Next.js 16 (App Router, React 19, TypeScript) · Tailwind CSS 4 · shadcn/ui (Radix) · Better Auth · Framer Motion · Recharts · Stripe Checkout (via the API) · imgbb
+Next.js 16 (App Router, React 19, TypeScript) · Tailwind CSS 4 · shadcn/ui (Radix) · Better Auth · Motion (Framer Motion) · Recharts · Stripe Checkout (via the API) · imgbb
 
 ## npm packages
 
@@ -61,7 +61,7 @@ Next.js 16 (App Router, React 19, TypeScript) · Tailwind CSS 4 · shadcn/ui (Ra
 | `mongodb` | MongoDB driver for Better Auth's adapter |
 | `react-hook-form`, `@hookform/resolvers`, `zod` | Forms and validation |
 | `radix-ui`, `class-variance-authority`, `cn`, `lucide-react` | shadcn/ui components, styling helpers, icons |
-| `framer-motion` | Home page animations |
+| `motion` | Animations ([Motion for React](https://motion.dev), formerly Framer Motion) |
 | `recharts` | Dashboard charts (via shadcn/ui Chart) |
 | `sonner` | Toast notifications |
 | `tailwindcss`, `@tailwindcss/turbopack`, `tw-animate-css` | Styling *(dev)* |
