@@ -46,7 +46,7 @@ export async function FeaturedEquipment() {
         ) : (
           <Stagger className={gridClass}>
             {items.map((item) => (
-              <StaggerItem key={item._id} className="h-full">
+              <StaggerItem key={item._id} className="h-full" lift>
                 <EquipmentCard equipment={item} />
               </StaggerItem>
             ))}

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "motion/react";
 
 import { Skeleton } from "@/components/ui/skeleton";
 import { dashboardNav, toRole } from "@/config/dashboard";
@@ -11,6 +12,8 @@ import { cn } from "@/lib/utils";
 /** Role-aware sidebar links. Visual only — every page and API checks access itself. */
 export function DashboardNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
+  // The sidebar and the mobile menu each render this nav; keep their highlights independent.
+  const layoutGroup = onNavigate ? "mobile" : "sidebar";
   const { data: session, isPending } = useSession();
 
   if (isPending) {
@@ -42,14 +45,23 @@ export function DashboardNav({ onNavigate }: { onNavigate?: () => void }) {
             onClick={onNavigate}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+              "relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
               active
-                ? "bg-sidebar-primary text-sidebar-primary-foreground"
+                ? "text-sidebar-primary-foreground"
                 : "text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
             )}
           >
-            <Icon className="size-4" aria-hidden />
-            {title}
+            {active && (
+              // The highlight slides between items when the page changes.
+              <motion.span
+                layoutId={`dashboard-nav-active-${layoutGroup}`}
+                className="absolute inset-0 rounded-lg bg-sidebar-primary"
+                transition={{ type: "spring", stiffness: 500, damping: 40 }}
+                aria-hidden
+              />
+            )}
+            <Icon className="relative size-4" aria-hidden />
+            <span className="relative">{title}</span>
           </Link>
         );
       })}

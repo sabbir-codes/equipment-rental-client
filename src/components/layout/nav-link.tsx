@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "motion/react";
 
 import { cn } from "@/lib/utils";
 
@@ -12,7 +13,7 @@ interface NavLinkProps {
   onClick?: () => void;
 }
 
-/** Nav link with active state: amber underline (desktop) or tinted row (mobile). */
+/** Nav link with active state: sliding accent underline (desktop) or tinted row (mobile). */
 export function NavLink({ href, children, variant = "desktop", onClick }: NavLinkProps) {
   const pathname = usePathname();
   const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -39,11 +40,19 @@ export function NavLink({ href, children, variant = "desktop", onClick }: NavLin
       aria-current={active ? "page" : undefined}
       className={cn(
         "relative py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground",
-        "after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:origin-left after:scale-x-0 after:bg-signal after:transition-transform",
-        active && "text-foreground after:scale-x-100",
+        active && "text-foreground",
       )}
     >
       {children}
+      {active && (
+        // Shared layoutId: the underline slides from the old link to the new one.
+        <motion.span
+          layoutId="site-nav-underline"
+          className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-signal"
+          transition={{ type: "spring", stiffness: 500, damping: 40 }}
+          aria-hidden
+        />
+      )}
     </Link>
   );
 }

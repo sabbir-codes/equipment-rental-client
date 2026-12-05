@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, PackageSearch } from "lucide-react";
 
+import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
 
@@ -10,7 +11,7 @@ export const metadata: Metadata = { title: "Page not found" };
 export default function NotFound() {
   return (
     <main className="bg-blueprint flex flex-1 items-center">
-      <div className="container-page section-y flex flex-col items-center text-center">
+      <Reveal className="container-page section-y flex flex-col items-center text-center">
         <span className="mb-6 flex size-16 items-center justify-center rounded-2xl bg-secondary text-primary">
           <PackageSearch className="size-8" aria-hidden />
         </span>
@@ -30,7 +31,7 @@ export default function NotFound() {
             </Link>
           </Button>
         </div>
-      </div>
+      </Reveal>
     </main>
   );
 }

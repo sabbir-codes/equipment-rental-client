@@ -27,7 +27,7 @@ export function StatCard({
       {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
     </>
   );
-  const className = "flex flex-col gap-2 rounded-xl border bg-card p-5 shadow-card";
+  const className = "flex h-full flex-col gap-2 rounded-xl border bg-card p-5 shadow-card";
   return href ? (
     <Link href={href} className={`${className} transition-shadow hover:shadow-lift`}>{body}</Link>
   ) : (

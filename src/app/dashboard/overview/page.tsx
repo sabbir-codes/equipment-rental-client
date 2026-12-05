@@ -7,6 +7,7 @@ import { MonthlyBarChart } from "@/components/dashboard/analytics/monthly-bar-ch
 import { StatCard } from "@/components/dashboard/analytics/stat-card";
 import { ErrorState, PageHeader } from "@/components/dashboard/states";
 import { formatPrice } from "@/components/shared/price-tag";
+import { StaggerGrid } from "@/components/motion/reveal";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { dashboardHome } from "@/config/dashboard";
@@ -69,7 +70,7 @@ function AdminOverview({ data }: { data: AdminAnalytics }) {
   const statuses = ["pending", "confirmed", "active", "completed", "cancelled"] as const;
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <StaggerGrid className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <StatCard icon={Users} label="Total users" value={num(t.users)} href="/dashboard/admin/users" />
         <StatCard icon={Package} label="Total equipment" value={num(t.equipment)} href="/dashboard/admin/equipment" />
         <StatCard icon={CalendarCheck} label="Total bookings" value={num(t.bookings)} href="/dashboard/admin/rentals" />
@@ -82,7 +83,7 @@ function AdminOverview({ data }: { data: AdminAnalytics }) {
         />
         <StatCard icon={CircleCheck} label="Completed rentals" value={num(t.completedRentals)} />
         <StatCard icon={DollarSign} label="Total revenue" value={money(t.revenue)} hint="All time, successful payments" />
-      </div>
+      </StaggerGrid>
 
       <div className="grid gap-6 xl:grid-cols-2">
         <MonthlyBarChart
@@ -124,7 +125,7 @@ function OwnerOverview({ data }: { data: OwnerAnalytics }) {
   const t = data.totals;
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <StaggerGrid className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           icon={Wrench}
           label="Listed equipment"
@@ -135,7 +136,7 @@ function OwnerOverview({ data }: { data: OwnerAnalytics }) {
         <StatCard icon={CircleCheck} label="Completed rentals" value={num(t.completedRentals)} href="/dashboard/equipment-rentals" />
         <StatCard icon={CalendarCheck} label="Upcoming & active" value={num(t.activeRentals)} hint="Paid rentals not yet completed" href="/dashboard/equipment-rentals" />
         <StatCard icon={DollarSign} label="Total earnings" value={money(t.earnings)} hint="All time, successful payments" />
-      </div>
+      </StaggerGrid>
 
       <div className="grid gap-6 xl:grid-cols-2">
         <MonthlyBarChart

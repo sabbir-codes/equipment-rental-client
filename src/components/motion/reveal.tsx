@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { Children, isValidElement } from "react";
+import { motion } from "motion/react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -50,12 +51,36 @@ export function Stagger({
   );
 }
 
-export function StaggerItem({
+/** Stagger + StaggerItem in one: wraps every direct child, so server-rendered grids need no per-item edits. */
+export function StaggerGrid({
   children,
   className,
+  stagger = 0.06,
 }: {
   children: React.ReactNode;
   className?: string;
+  stagger?: number;
+}) {
+  return (
+    <Stagger className={className} stagger={stagger}>
+      {Children.toArray(children).map((child, i) => (
+        <StaggerItem key={isValidElement(child) && child.key != null ? child.key : i} className="h-full">
+          {child}
+        </StaggerItem>
+      ))}
+    </Stagger>
+  );
+}
+
+export function StaggerItem({
+  children,
+  className,
+  lift = false,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  /** Raise the item slightly on hover (cards). */
+  lift?: boolean;
 }) {
   return (
     <motion.div
@@ -64,6 +89,7 @@ export function StaggerItem({
         hidden: { opacity: 0, y: 24 },
         show: { opacity: 1, y: 0, transition: { duration: 0.55, ease } },
       }}
+      whileHover={lift ? { y: -6, transition: { type: "spring", stiffness: 400, damping: 25 } } : undefined}
     >
       {children}
     </motion.div>
