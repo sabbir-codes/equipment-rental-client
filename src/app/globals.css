@@ -6,8 +6,10 @@
 
 /* ==========================================================================
    EquipRent design system — "Field Ledger"
-   Pine green = trust (primary). Signal amber = calls to action / highlights.
-   Warm paper surfaces + ink text. Mono "spec-sheet" labels for data.
+   Brand colors: orange #F76301 (primary, focus), magenta #C6267B (signal accent:
+   key CTAs, logo, highlights) and white #FFFFFF (surfaces, text on color).
+   `text-brand-gradient` blends orange -> magenta for display highlights.
+   Ink text. Mono "spec-sheet" labels for data.
    Breakpoints: xs 480 · sm 640 · md 768 · lg 1024 · xl 1280 · 2xl 1536
    Spacing: Tailwind 4px scale. Sections use `section-y`, pages `container-page`.
    ========================================================================== */
@@ -77,35 +79,35 @@
 :root {
   --radius: 0.5rem;
 
-  --background: oklch(0.982 0.005 85);
+  --background: #ffffff;
   --foreground: oklch(0.23 0.018 255);
-  --card: oklch(1 0 0);
+  --card: #ffffff;
   --card-foreground: oklch(0.23 0.018 255);
-  --popover: oklch(1 0 0);
+  --popover: #ffffff;
   --popover-foreground: oklch(0.23 0.018 255);
 
-  --primary: oklch(0.42 0.075 168);
-  --primary-foreground: oklch(0.985 0.004 85);
-  --secondary: oklch(0.945 0.014 165);
-  --secondary-foreground: oklch(0.3 0.05 168);
-  --muted: oklch(0.955 0.006 85);
+  --primary: #f76301;
+  --primary-foreground: #ffffff;
+  --secondary: #fff1e6;
+  --secondary-foreground: #9a3b00;
+  --muted: oklch(0.966 0.004 60);
   --muted-foreground: oklch(0.5 0.015 255);
-  --accent: oklch(0.95 0.014 165);
-  --accent-foreground: oklch(0.3 0.05 168);
+  --accent: #fff1e6;
+  --accent-foreground: #9a3b00;
   --destructive: oklch(0.56 0.2 27);
-  --border: oklch(0.9 0.008 85);
-  --input: oklch(0.87 0.01 85);
-  --ring: oklch(0.55 0.09 168);
+  --border: oklch(0.92 0.006 60);
+  --input: oklch(0.88 0.008 60);
+  --ring: #f76301;
 
-  --signal: oklch(0.8 0.155 72);
-  --signal-foreground: oklch(0.25 0.045 60);
+  --signal: #c6267b;
+  --signal-foreground: #ffffff;
   --success: oklch(0.52 0.13 150);
   --warning: oklch(0.62 0.15 65);
   --info: oklch(0.52 0.12 245);
 
-  /* Validated (dataviz validator): lightness band, chroma, CVD, contrast vs card surface */
-  --chart-1: oklch(0.5 0.11 168);
-  --chart-2: oklch(0.62 0.15 60);
+  /* Charts 1–2 are each used alone (one series per chart): brand orange and brand magenta. */
+  --chart-1: #f76301;
+  --chart-2: #c6267b;
   --chart-3: oklch(0.55 0.1 245);
   --chart-4: oklch(0.6 0.13 35);
   --chart-5: oklch(0.74 0.07 140);
@@ -113,12 +115,12 @@
   /* Dashboard sidebar: ink panel in light mode for a premium contrast */
   --sidebar: oklch(0.23 0.02 255);
   --sidebar-foreground: oklch(0.93 0.006 85);
-  --sidebar-primary: oklch(0.8 0.155 72);
-  --sidebar-primary-foreground: oklch(0.25 0.045 60);
+  --sidebar-primary: #f76301;
+  --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: oklch(0.3 0.022 255);
-  --sidebar-accent-foreground: oklch(0.98 0.004 85);
+  --sidebar-accent-foreground: #ffffff;
   --sidebar-border: oklch(1 0 0 / 8%);
-  --sidebar-ring: oklch(0.65 0.1 165);
+  --sidebar-ring: #f76301;
 }
 
 .dark {
@@ -129,39 +131,39 @@
   --popover: oklch(0.21 0.016 255);
   --popover-foreground: oklch(0.95 0.006 85);
 
-  --primary: oklch(0.74 0.11 165);
-  --primary-foreground: oklch(0.18 0.03 168);
+  --primary: #f76301;
+  --primary-foreground: #ffffff;
   --secondary: oklch(0.27 0.02 255);
   --secondary-foreground: oklch(0.95 0.006 85);
   --muted: oklch(0.25 0.016 255);
   --muted-foreground: oklch(0.7 0.015 255);
-  --accent: oklch(0.28 0.03 168);
-  --accent-foreground: oklch(0.95 0.006 85);
+  --accent: oklch(0.3 0.06 50);
+  --accent-foreground: #ffffff;
   --destructive: oklch(0.68 0.19 25);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.65 0.1 165);
+  --ring: #f76301;
 
-  --signal: oklch(0.82 0.15 75);
-  --signal-foreground: oklch(0.22 0.04 60);
+  --signal: #e0489a;
+  --signal-foreground: #ffffff;
   --success: oklch(0.72 0.14 150);
   --warning: oklch(0.8 0.14 75);
   --info: oklch(0.72 0.11 245);
 
-  --chart-1: oklch(0.66 0.12 165);
-  --chart-2: oklch(0.68 0.15 65);
+  --chart-1: #f76301;
+  --chart-2: #e0489a;
   --chart-3: oklch(0.7 0.11 245);
   --chart-4: oklch(0.7 0.14 35);
   --chart-5: oklch(0.8 0.07 140);
 
   --sidebar: oklch(0.14 0.012 255);
   --sidebar-foreground: oklch(0.93 0.006 85);
-  --sidebar-primary: oklch(0.82 0.15 75);
-  --sidebar-primary-foreground: oklch(0.22 0.04 60);
+  --sidebar-primary: #f76301;
+  --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: oklch(0.24 0.018 255);
-  --sidebar-accent-foreground: oklch(0.98 0.004 85);
+  --sidebar-accent-foreground: #ffffff;
   --sidebar-border: oklch(1 0 0 / 8%);
-  --sidebar-ring: oklch(0.65 0.1 165);
+  --sidebar-ring: #f76301;
 }
 
 @layer base {
@@ -211,6 +213,14 @@
 }
 
 /* ---------- Signature motif: faint blueprint grid ---------- */
+/* Orange -> magenta brand gradient for short display highlights (headings only). */
+@utility text-brand-gradient {
+  background-image: linear-gradient(100deg, var(--primary) 10%, var(--signal) 90%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
 @utility bg-blueprint {
   background-image:
     linear-gradient(to right, var(--border) 1px, transparent 1px),
