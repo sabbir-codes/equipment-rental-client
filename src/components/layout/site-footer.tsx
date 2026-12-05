@@ -4,6 +4,7 @@ import { XIcon } from "@/components/icons/x-icon";
 import { SiteLogo } from "@/components/layout/site-logo";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
+import { siteBackground } from "@/content/home";
 
 export function SiteFooter() {
   return (
@@ -49,7 +50,12 @@ export function SiteFooter() {
 
       <div className="border-t">
         <div className="container-page flex flex-col items-center justify-between gap-2 py-5 text-xs text-muted-foreground sm:flex-row">
-          <span>&copy; {siteConfig.name}. All rights reserved.</span>
+          <span>
+            &copy; {siteConfig.name}. All rights reserved. ·{" "}
+            <a href={siteBackground.href} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:text-foreground hover:underline">
+              {siteBackground.credit}
+            </a>
+          </span>
           <span className="font-mono tracking-wider uppercase">{siteConfig.tagline}</span>
         </div>
       </div>

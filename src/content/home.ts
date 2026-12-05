@@ -1,7 +1,20 @@
 /** Static homepage copy. Not API data. */
 
-/** Set to an imgbb/local URL to show a real photo in the hero (e.g. "/images/hero.jpg"). */
-export const heroImage: string | null = null;
+/** Hero photo (local file in /public). Set to null to show the illustrated fallback. */
+export const heroImage: string | null = "/images/hero-excavator.jpg";
+
+/** Site-wide background photo (local file in /public) and its required attribution (CC BY-SA 4.0). */
+export const siteBackground = {
+  src: "/images/site-bg.jpg",
+  credit: "Background: Grendelkhan, CC BY-SA 4.0",
+  href: "https://commons.wikimedia.org/wiki/File:John_Deere_544K_at_construction_site_in_Sunnyvale.jpg",
+};
+
+/** Required attribution for the hero photo (CC BY-SA 4.0). */
+export const heroImageCredit = {
+  label: "Photo: Matthew T Rader, CC BY-SA 4.0",
+  href: "https://commons.wikimedia.org/wiki/File:Caterpillar_330_excavator_on_a_pile_of_dirt.jpg",
+};
 
 export const benefits = [
   {
