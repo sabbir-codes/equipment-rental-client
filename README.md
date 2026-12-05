@@ -9,6 +9,13 @@ This repository is the **Next.js frontend**. The REST API lives in [equipment-re
 - **Live site:** _to be added after deployment_
 - **API:** _to be added after deployment_
 
+## Demo credentials
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@admin.com` | `Admin123` |
+| Owner | `owner@owner.com` | `Owner123` |
+
 ## Key features
 
 **Everyone**
