@@ -5,6 +5,7 @@ import { Heart, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { ApiError } from "@/lib/api";
 import { authedFetch } from "@/lib/api-client";
 import { cn } from "@/lib/utils";
 
@@ -16,7 +17,10 @@ export function FavoriteButton({ equipmentId, initialFavorite }: { equipmentId: 
     setPending(true);
     try {
       if (isFavorite) {
-        await authedFetch(`/api/favorites/${equipmentId}`, { method: "DELETE" });
+        // 404 = already gone (e.g. removed in another tab): the end state is the same.
+        await authedFetch(`/api/favorites/${equipmentId}`, { method: "DELETE" }).catch((error) => {
+          if (!(error instanceof ApiError && error.status === 404)) throw error;
+        });
         setIsFavorite(false);
         toast.success("Removed from favorites");
       } else {
