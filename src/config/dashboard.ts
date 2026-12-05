@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { CalendarClock, ClipboardList, Heart, PackagePlus, UserRound, Wrench } from "lucide-react";
+import { CalendarClock, ClipboardList, Heart, PackagePlus, Receipt, ShieldCheck, UserRound, Users, Wrench } from "lucide-react";
 
 export type Role = "customer" | "owner" | "admin";
 
@@ -11,7 +11,7 @@ export interface DashboardNavItem {
 
 const profile: DashboardNavItem = { title: "My Profile", href: "/dashboard/profile", icon: UserRound };
 
-/** Sidebar links per role. Admin sections are added with the admin dashboard. */
+/** Sidebar links per role. */
 export const dashboardNav: Record<Role, DashboardNavItem[]> = {
   customer: [
     { title: "My Rentals", href: "/dashboard/rentals", icon: CalendarClock },
@@ -24,14 +24,19 @@ export const dashboardNav: Record<Role, DashboardNavItem[]> = {
     { title: "Equipment Rentals", href: "/dashboard/equipment-rentals", icon: ClipboardList },
     profile,
   ],
-  admin: [profile],
+  admin: [
+    { title: "All Users", href: "/dashboard/admin/users", icon: Users },
+    { title: "All Equipment", href: "/dashboard/admin/equipment", icon: ShieldCheck },
+    { title: "All Rentals", href: "/dashboard/admin/rentals", icon: Receipt },
+    profile,
+  ],
 };
 
 /** Where /dashboard lands for each role. */
 export const dashboardHome: Record<Role, string> = {
   customer: "/dashboard/rentals",
   owner: "/dashboard/my-equipment",
-  admin: "/dashboard/profile",
+  admin: "/dashboard/admin/users",
 };
 
 export const toRole = (value: unknown): Role =>

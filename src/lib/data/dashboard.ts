@@ -1,5 +1,5 @@
 import { apiFetch } from "@/lib/api";
-import type { BookingView, FavoriteView, OwnerEquipmentRow, Paginated } from "@/types/booking";
+import type { AdminEquipmentList, AdminUserRow, BookingView, FavoriteView, OwnerEquipmentRow, Paginated } from "@/types/booking";
 
 export const RENTALS_PAGE_SIZE = 10;
 
@@ -21,4 +21,24 @@ export function getMyEquipment(token: string): Promise<OwnerEquipmentRow[]> {
 /** Bookings of the current owner's equipment. */
 export function getOwnerRentals(token: string, page = 1): Promise<Paginated<BookingView>> {
   return apiFetch(`/api/bookings/owner?page=${page}&limit=${RENTALS_PAGE_SIZE}`, { token, cache: "no-store" });
+}
+
+const qs = (params: Record<string, string | number | undefined>) =>
+  new URLSearchParams(Object.entries(params).filter((e): e is [string, string | number] => e[1] !== undefined && e[1] !== "").map(([k, v]) => [k, String(v)])).toString();
+
+export const ADMIN_PAGE_SIZE = 15;
+
+/** Admin: all users. */
+export function getUsers(token: string, q: { page: number; search?: string; role?: string }): Promise<Paginated<AdminUserRow>> {
+  return apiFetch(`/api/users?${qs({ ...q, limit: ADMIN_PAGE_SIZE })}`, { token, cache: "no-store" });
+}
+
+/** Admin: all equipment, any status. */
+export function getAdminEquipment(token: string, q: { page: number; search?: string; status?: string }): Promise<AdminEquipmentList> {
+  return apiFetch(`/api/equipment/admin?${qs({ ...q, limit: ADMIN_PAGE_SIZE })}`, { token, cache: "no-store" });
+}
+
+/** Admin: all bookings. */
+export function getAllRentals(token: string, q: { page: number; bookingStatus?: string; paymentStatus?: string }): Promise<Paginated<BookingView>> {
+  return apiFetch(`/api/bookings?${qs({ ...q, limit: ADMIN_PAGE_SIZE })}`, { token, cache: "no-store" });
 }

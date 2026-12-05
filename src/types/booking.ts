@@ -58,3 +58,21 @@ export interface FavoriteView {
     status: "pending" | "approved" | "rejected";
   };
 }
+
+export interface AdminUserRow {
+  id: string;
+  name: string;
+  email: string;
+  image: string | null;
+  role: "customer" | "owner" | "admin";
+  phone: string | null;
+  createdAt: string;
+}
+
+export interface AdminEquipmentRow extends OwnerEquipmentRow {
+  owner: { id: string; name: string; email: string; image?: string | null };
+}
+
+export interface AdminEquipmentList extends Paginated<AdminEquipmentRow> {
+  counts: Partial<Record<"pending" | "approved" | "rejected", number>>;
+}
