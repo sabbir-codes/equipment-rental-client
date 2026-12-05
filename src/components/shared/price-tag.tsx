@@ -8,11 +8,14 @@ const unitByType: Record<RentalType, string> = {
   monthly: "month",
 };
 
+/** $180 for whole amounts, $35.50 otherwise — never rounds away cents. */
 export function formatPrice(amount: number) {
+  const whole = Number.isInteger(amount);
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: siteConfig.currency,
-    maximumFractionDigits: 0,
+    minimumFractionDigits: whole ? 0 : 2,
+    maximumFractionDigits: whole ? 0 : 2,
   }).format(amount);
 }
 
