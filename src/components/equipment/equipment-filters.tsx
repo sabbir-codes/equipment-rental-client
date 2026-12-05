@@ -87,7 +87,7 @@ export function EquipmentFilters({ initial }: { initial: EquipmentQuery }) {
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search name or location"
+            placeholder="Name, category or location"
             aria-label="Search equipment"
             className="pr-9 pl-9"
           />
