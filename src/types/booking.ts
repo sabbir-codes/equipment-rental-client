@@ -76,3 +76,14 @@ export interface AdminEquipmentRow extends OwnerEquipmentRow {
 export interface AdminEquipmentList extends Paginated<AdminEquipmentRow> {
   counts: Partial<Record<"pending" | "approved" | "rejected", number>>;
 }
+
+export interface AdminAnalytics {
+  totals: { users: number; equipment: number; bookings: number; pendingApprovals: number; completedRentals: number; revenue: number };
+  bookingsByStatus: Partial<Record<"pending" | "confirmed" | "active" | "completed" | "cancelled", number>>;
+  monthly: { month: string; bookings: number; cancelled: number; revenue: number }[];
+}
+
+export interface OwnerAnalytics {
+  totals: { listedEquipment: number; approvedEquipment: number; pendingEquipment: number; completedRentals: number; activeRentals: number; earnings: number };
+  monthly: { month: string; earnings: number; rentals: number }[];
+}
