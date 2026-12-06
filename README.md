@@ -15,6 +15,9 @@ This repository is the **Next.js frontend**. The REST API lives in [equipment-re
 |---|---|---|
 | Admin | `admin@admin.com` | `Admin123` |
 | Owner | `owner@owner.com` | `Owner123` |
+| Customer | `customer@customer.com` | `Customer123` |
+
+Test payments: card `4242 4242 4242 4242`, any future expiry, any CVC.
 
 ## Key features
 
