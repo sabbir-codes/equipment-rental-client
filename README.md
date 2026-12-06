@@ -16,6 +16,7 @@ This repository is the **Next.js frontend**. The REST API lives in [equipment-re
 | Role | Email | Password |
 |---|---|---|
 | Admin | `admin@admin.com` | `Admin123` |
+| Admin | `sabbir.ah799@gmail.com` | `Admin@123` |
 | Owner | `owner@owner.com` | `Owner123` |
 | Customer | `customer@customer.com` | `Customer123` |
 
@@ -24,7 +25,7 @@ Test payments: card `4242 4242 4242 4242`, any future expiry, any CVC.
 ## Key features
 
 **Everyone**
-- Animated home page: hero banner, featured equipment (6 approved items from the API), categories, how it works, why choose us, trusted owners and customer reviews
+- Animated home page: interactive hero, featured equipment (6 approved items from the API), categories, how it works, why choose us, trusted owners and customer reviews
 - All Equipment page with **server-side** search (name, category, location), filters (category, rental type, price range, availability), sorting (newest, price low–high, high–low) and pagination — all kept in the URL, so links and reloads keep the results
 - Responsive layout from 390px phones to wide desktops; loading, empty and error states throughout
 
@@ -52,6 +53,12 @@ Test payments: card `4242 4242 4242 4242`, any future expiry, any CVC.
 - All Rentals with start, complete, cancel and cancel-with-refund actions
 - Analytics: users, equipment, bookings, pending approvals, completed rentals, revenue and monthly charts
 - Every admin action asks for confirmation and gives toast feedback; permissions are enforced by the API, not just the UI
+
+**Design & motion**
+- Original brand palette: orange `#F76301` (primary), magenta `#C6267B` (accent) and white `#FFFFFF`, defined once as theme tokens
+- Interactive hero: layered gradient background with soft glows and floating shapes, pointer parallax, a tilting booking card and a drawn underline
+- Site-wide animations with [Motion](https://motion.dev): page transitions, sliding navigation indicators, staggered cards, hover lift and a slowly drifting background photo
+- All animations respect the operating system's "reduce motion" setting
 
 ## Tech stack
 
@@ -125,6 +132,22 @@ New accounts are customers. To create the first admin, set `role: "admin"` on th
 | `npm start` | Serve the production build |
 | `npm run lint` | ESLint |
 
+## Deployment (Vercel)
+
+Deployed from the terminal with the [Vercel CLI](https://vercel.com/docs/cli); `.vercelignore` keeps `.env*` files out of the upload.
+
+```bash
+vercel                                        # first run: create/link the project (preset: Next.js)
+vercel env add <NAME> production              # once per variable from the list above
+vercel --prod                                 # deploy to production
+```
+
+- Set `BETTER_AUTH_URL` to the production URL and `NEXT_PUBLIC_API_URL` to the deployed API (redeploy after changing it — it is built into the bundle).
+- Use the **same** `BETTER_AUTH_SECRET` as any other environment sharing the database: it encrypts the JWT signing key stored in MongoDB.
+- MongoDB Atlas → Network Access must allow `0.0.0.0/0` (Vercel has no fixed IPs).
+- Google Cloud Console: add the production origin and `https://<domain>/api/auth/callback/google` as a redirect URI.
+- The API's `CLIENT_URL` and `JWKS_URL` must point at this exact domain.
+
 ## Project structure
 
 ```
@@ -133,8 +156,17 @@ src/
     (main)/        public pages: home, all equipment, equipment details, login, register, payment
     dashboard/     customer, owner and admin dashboards + analytics overview
     api/           Better Auth handler and the imgbb upload route
-  components/      UI building blocks (shadcn/ui in components/ui)
+  components/      UI building blocks (shadcn/ui in components/ui, animations in components/motion)
+  content/         home page copy and image settings
   lib/             auth, API client, data fetchers, validation, pricing helpers
   config/          site, categories and dashboard navigation
   proxy.ts         redirects signed-out users away from private routes
 ```
+
+## Image credits
+
+Photos from Wikimedia Commons, used under their licences:
+
+- Hero: [Caterpillar 330 excavator](https://commons.wikimedia.org/wiki/File:Caterpillar_330_excavator_on_a_pile_of_dirt.jpg), Matthew T Rader, CC BY-SA 4.0
+- Background: [John Deere 544K](https://commons.wikimedia.org/wiki/File:John_Deere_544K_at_construction_site_in_Sunnyvale.jpg), Grendelkhan, CC BY-SA 4.0
+- Sample equipment photos are credited in the server's seed script.
