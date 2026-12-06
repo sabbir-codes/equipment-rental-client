@@ -28,7 +28,12 @@ export function LoginForm({ googleEnabled }: { googleEnabled: boolean }) {
   async function onSubmit(values: LoginValues) {
     const { error } = await signIn.email(values);
     if (error) {
-      toast.error(error.message ?? "Invalid email or password");
+      // A 5xx is an outage (e.g. database unreachable), not bad credentials.
+      toast.error(
+        error.status >= 500
+          ? "Sign-in is temporarily unavailable. Please try again in a moment."
+          : (error.message ?? "Invalid email or password"),
+      );
       return;
     }
     toast.success("Welcome back!");
