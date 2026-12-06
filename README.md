@@ -4,10 +4,12 @@ A marketplace where equipment owners list construction, photography, vehicle, ag
 
 This repository is the **Next.js frontend**. The REST API lives in [equipment-rental-server](https://github.com/sabbir-codes/equipment-rental-server).
 
-## Live URL
+## Live URL & repositories
 
-- **Live site:** _to be added after deployment_
-- **API:** _to be added after deployment_
+- **Live site:** https://equipment-rental-client-seven.vercel.app
+- **API:** https://equipment-rental-server-self.vercel.app
+- **GitHub (client):** https://github.com/sabbir-codes/equipment-rental-client
+- **GitHub (server):** https://github.com/sabbir-codes/equipment-rental-server
 
 ## Demo credentials
 
